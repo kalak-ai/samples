@@ -1,0 +1,9 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// From a breakpoint up: `@include from(md) { ... }` (768px) or `@include from(lg) { ... }` (1024px).
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
