@@ -1,0 +1,2 @@
+# The footer is a locked region: only its owners change it.
+/src/components/Footer.tsx @sample-shop/brand-team
