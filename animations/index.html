@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animations · Sample Shop</title>
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="header__brand" href="/">Sample Shop</a>
+      <span class="status"><span class="status-dot" aria-hidden="true"></span>Store open</span>
+      <nav class="header__nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/animations">Animations</a>
+        <a class="header__careers" href="/about#careers">Careers</a>
+      </nav>
+      <a class="button header__contact" href="mailto:sales@example.com">Contact sales</a>
+    </header>
+
+    <main class="animations">
+      <h1>Animations</h1>
+      <section>
+        <h2>A keyframe animation</h2>
+        <div class="spinner" aria-label="Loading"></div>
+      </section>
+      <section>
+        <h2>A transition</h2>
+        <button class="button" type="button" id="move-the-box">Move the box</button>
+        <div class="slide-box"></div>
+      </section>
+      <section>
+        <h2>A timer</h2>
+        <p class="timed-message">This message hides after 3 seconds</p>
+        <p>Updated <span class="ago" data-posted-minutes-ago="5">5 minutes ago</span></p>
+        <p>Worker ticks: <span class="worker-ticks">0</span></p>
+      </section>
+      <section>
+        <h2>A canvas drawn on every frame</h2>
+        <canvas class="frames" width="240" height="60" data-frames="0"></canvas>
+      </section>
+      <section>
+        <h2>A video</h2>
+        <video src="/media/sample.webm" autoplay muted loop playsinline width="320" height="180"></video>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__note">© Sample Shop</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/animations">Animations</a>
+      </nav>
+    </footer>
+
+    <script type="module" src="/js/animations.js"></script>
+  </body>
+</html>

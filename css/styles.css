@@ -1,0 +1,335 @@
+/* Every page's styles. The two breakpoints are plain media queries: 768px and 1024px. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+main {
+  padding: var(--space-6) var(--space-4);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(0.85);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus {
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 30%);
+}
+
+.button:focus-visible {
+  outline: 2px solid rgb(37 99 235);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin-block-start: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.header__brand {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.header__nav {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.header__nav a {
+  color: var(--color-primary);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-success);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+
+/* Careers is hidden below 768px; "Contact sales" is shown only from 1024px. */
+.header__careers {
+  display: none;
+}
+
+.header__contact {
+  display: none;
+  margin-inline-start: auto;
+}
+
+/* Home */
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  margin-block-end: var(--space-8);
+  animation: fade 0.6s ease-out both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero__video {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.hero h1 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.75rem, 1rem + 3vw, 3rem);
+}
+
+.late-banner {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.search {
+  display: block;
+  max-width: 360px;
+  margin-block-end: var(--space-6);
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-block-end: var(--space-8);
+}
+
+.card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.card__title {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--font-size-lg);
+}
+
+/* The one fixed colour written outside the theme. */
+.card__price {
+  margin: 0 0 var(--space-3);
+  color: #b45309;
+  font-weight: 600;
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.card__link {
+  color: var(--color-primary);
+}
+
+/* A narrow card puts its actions under each other. This is a media query, not a container query: with a container query the
+   browser sometimes draws one frame before the card's width is known, and the page's layout shift then differs from load to
+   load. The widths are the screens where the card is narrower than 400px. */
+@media (max-width: 465px), (min-width: 768px) and (max-width: 914px), (min-width: 1024px) {
+  .card__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.home__columns {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-end: var(--space-8);
+}
+
+.signup {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 420px;
+}
+
+.signup h2 {
+  margin: 0;
+}
+
+.swatches canvas {
+  border: 1px solid var(--color-border);
+}
+
+.try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.try h2 {
+  width: 100%;
+}
+
+/* The toast "Saved" comes in with a CSS transition. */
+.toast {
+  position: fixed;
+  inset-block-end: var(--space-6);
+  inset-inline-end: var(--space-6);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+  opacity: 0;
+  transform: translateY(var(--space-4));
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  pointer-events: none;
+}
+
+.toast--shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product {
+  max-width: 720px;
+}
+
+.product img {
+  max-width: 100%;
+  height: auto;
+}
+
+.about {
+  max-width: 720px;
+}
+
+@media (min-width: 768px) {
+  .header__careers {
+    display: inline;
+  }
+
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home__columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__contact {
+    display: inline-block;
+  }
+
+  .card-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .home__columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,4 @@
+# The footer is a locked region: only its owners change it.
+# Its markup is written out in each page (there is no shared layout without a build step), so the file
+# that can be owned here is its stylesheet.
+/css/footer.css @sample-shop/brand-team
