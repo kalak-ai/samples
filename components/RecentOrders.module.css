@@ -1,0 +1,14 @@
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.recent h2 {
+  margin: 0;
+}
+
+.list {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}

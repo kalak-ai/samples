@@ -1,0 +1,23 @@
+.nav {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.nav a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav a[aria-current='page'] {
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.careers {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav .careers {
+    display: inline;
+  }
+}

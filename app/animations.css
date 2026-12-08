@@ -1,0 +1,39 @@
+/* The shop's keyframe animations, and the classes that run them. They are in a global stylesheet because a CSS
+   module renames every animation it names (`pulse-dot` would become `Af2_WG_pulse-dot`), and each animation
+   keeps its own name in the page. An element takes one of these classes beside its own module class. */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.fade {
+  animation: fade 600ms ease-out both;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}

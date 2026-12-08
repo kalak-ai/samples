@@ -1,0 +1,24 @@
+{
+  "about": "Answers of GET /api/recommendations recorded from the running app. The call has no contract in openapi.yaml; these recordings are all that describe it.",
+  "calls": [
+    {
+      "request": { "method": "GET", "path": "/api/recommendations" },
+      "response": {
+        "status": 200,
+        "headers": { "content-type": "application/json" },
+        "body": [
+          { "slug": "copper-kettle", "title": "Copper Kettle", "reason": "Goes with your mug" },
+          { "slug": "linen-apron", "title": "Linen Apron", "reason": null }
+        ]
+      }
+    },
+    {
+      "request": { "method": "GET", "path": "/api/recommendations" },
+      "response": {
+        "status": 200,
+        "headers": { "content-type": "application/json" },
+        "body": [{ "slug": "oak-cutting-board", "title": "Oak Cutting Board", "reason": "Popular this week" }]
+      }
+    }
+  ]
+}
