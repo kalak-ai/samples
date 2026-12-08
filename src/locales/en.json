@@ -1,0 +1,9 @@
+{
+  "nav": { "home": "Home", "about": "About", "animations": "Animations", "careers": "Careers", "language": "Language" },
+  "hero": {
+    "tagline": "Everyday things, made well",
+    "cta": "Shop the collection"
+  },
+  "basket": { "count": "You have {count} items" },
+  "visit": { "title": "Book a visit", "date": "Visit date" }
+}

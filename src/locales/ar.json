@@ -1,0 +1,8 @@
+{
+  "nav": { "home": "الرئيسية", "about": "من نحن", "animations": "الحركة", "careers": "الوظائف", "language": "اللغة" },
+  "hero": {
+    "tagline": "أشياء يومية مصنوعة بإتقان"
+  },
+  "basket": { "count": "لديك {count} عناصر" },
+  "visit": { "title": "احجز زيارة", "date": "تاريخ الزيارة" }
+}

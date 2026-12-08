@@ -1,0 +1,9 @@
+{
+  "nav": { "home": "Start", "about": "Über uns", "animations": "Animationen", "careers": "Karriere", "language": "Sprache" },
+  "hero": {
+    "tagline": "Haushaltsgegenstandsqualitätsversprechen",
+    "cta": "Zur Kollektion"
+  },
+  "basket": { "count": "Sie haben {count} Artikel" },
+  "visit": { "title": "Besuch buchen", "date": "Besuchsdatum" }
+}
