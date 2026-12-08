@@ -1,0 +1,19 @@
+{
+  "name": "sample-shop-plain-html-no-theme",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'No build step: the pages are served as they are written.'",
+    "start": "node server.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "cally": "0.10.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

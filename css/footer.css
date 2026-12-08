@@ -1,0 +1,23 @@
+/* The footer is a locked region: only its owners change it (CODEOWNERS). */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 16px;
+  border-block-start: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.footer__note {
+  margin: 0;
+}
+
+.footer__links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer__links a {
+  color: #64748b;
+}

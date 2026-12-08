@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample Shop</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="header__brand" href="/">Sample Shop</a>
+      <span class="status"><span class="status-dot" aria-hidden="true"></span>Store open</span>
+      <nav class="header__nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/animations">Animations</a>
+        <a class="header__careers" href="/about#careers">Careers</a>
+      </nav>
+      <a class="button header__contact" href="mailto:sales@example.com">Contact sales</a>
+    </header>
+
+    <main class="home">
+      <section class="hero">
+        <video class="hero__video" src="/media/sample.webm" autoplay muted loop playsinline width="480" height="270"></video>
+        <div class="hero__text">
+          <h1>Welcome back</h1>
+          <p class="hero__tagline">Useful things for the kitchen, made by hand.</p>
+          <p class="total">Total: <strong>12</strong> items</p>
+          <a class="button hero__cta" href="#products">See the products</a>
+        </div>
+      </section>
+
+      <label class="search">
+        Search
+        <input class="field" type="search" name="search" placeholder="Search products" />
+      </label>
+
+      <section id="products" class="card-list">
+        <article class="card">
+          <img class="card__image" src="/images/ceramic-mug.svg" alt="Ceramic Mug" width="320" height="200" />
+          <h3 class="card__title">Ceramic Mug</h3>
+          <p class="card__price">$18</p>
+          <p class="card__detail" id="detail-ceramic-mug" hidden>Handmade in small batches.</p>
+          <div class="card__actions">
+            <button class="button card__more" type="button" aria-expanded="false" aria-controls="detail-ceramic-mug">More</button>
+            <a class="card__link" href="/products/ceramic-mug">View details</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__image" src="/images/linen-apron.svg" alt="Linen Apron" width="320" height="200" />
+          <h3 class="card__title">Linen Apron</h3>
+          <p class="card__price">$32</p>
+          <p class="card__detail" id="detail-linen-apron" hidden>Handmade in small batches.</p>
+          <div class="card__actions">
+            <button class="button card__more" type="button" aria-expanded="false" aria-controls="detail-linen-apron">More</button>
+            <a class="card__link" href="/products/linen-apron">View details</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__image" src="/images/oak-cutting-board.svg" alt="Oak Cutting Board" width="320" height="200" />
+          <h3 class="card__title">Oak Cutting Board</h3>
+          <p class="card__price">$45</p>
+          <p class="card__detail" id="detail-oak-cutting-board" hidden>Handmade in small batches.</p>
+          <div class="card__actions">
+            <button class="button card__more" type="button" aria-expanded="false" aria-controls="detail-oak-cutting-board">More</button>
+            <a class="card__link" href="/products/oak-cutting-board">View details</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__image" src="/images/copper-kettle.svg" alt="Copper Kettle" width="320" height="200" />
+          <h3 class="card__title">Copper Kettle</h3>
+          <p class="card__price">$60</p>
+          <p class="card__detail" id="detail-copper-kettle" hidden>Handmade in small batches.</p>
+          <div class="card__actions">
+            <button class="button card__more" type="button" aria-expanded="false" aria-controls="detail-copper-kettle">More</button>
+            <a class="card__link" href="/products/copper-kettle">View details</a>
+          </div>
+        </article>
+      </section>
+
+      <div class="home__columns">
+        <form class="signup">
+          <h2>Create an account</h2>
+          <label>Name <input class="field" name="name" type="text" autocomplete="name" /></label>
+          <label>Email <input class="field" name="email" type="email" autocomplete="email" required /></label>
+          <label>Password <input class="field" name="password" type="password" autocomplete="new-password" /></label>
+          <button class="button" type="submit">Create account</button>
+        </form>
+
+        <section class="visit">
+          <h2>Plan a visit</h2>
+          <p>Pick a day to visit the workshop.</p>
+          <calendar-date class="visit__calendar">
+            <calendar-month></calendar-month>
+          </calendar-date>
+        </section>
+
+        <section class="swatches">
+          <h2>Our colours</h2>
+          <canvas id="swatches" width="240" height="60" aria-label="Four glaze colours"></canvas>
+        </section>
+      </div>
+
+      <section class="try">
+        <h2>For testing</h2>
+        <button class="button" type="button" id="throw-an-error">Throw an error</button>
+        <button class="button" type="button" id="reject-a-promise">Reject a promise</button>
+      </section>
+
+      <p class="elsewhere">Read more at <a href="https://example.com">example.com</a>.</p>
+
+      <div class="toast" role="status">Saved</div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__note">© Sample Shop</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/animations">Animations</a>
+      </nav>
+    </footer>
+
+    <!-- The one inline script. The page is served with "Content-Security-Policy: script-src 'self'", so the browser refuses it. -->
+    <script>document.documentElement.dataset.inlineScript = 'ran';</script>
+    <script type="module" src="/vendor/cally.js"></script>
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>
