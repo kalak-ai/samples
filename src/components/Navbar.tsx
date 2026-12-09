@@ -20,6 +20,7 @@ export function Navbar() {
   return (
     <header className="border-b border-line">
       <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-4">
+        <img src="/images/logo.svg" alt="" width="32" height="32" className="-mr-4" />
         <Link to="/" className="text-lg font-bold">Sample Shop</Link>
         <Link to="/">Home</Link>
         <Link to="/about">About</Link>

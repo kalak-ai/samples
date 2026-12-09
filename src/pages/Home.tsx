@@ -58,6 +58,8 @@ export function Home() {
       <section className="reveal-on-scroll rounded-card bg-primary p-8 text-surface">
         <h2 className="text-2xl font-semibold">Made by hand</h2>
         <p className="mt-2">Every piece is made in our own workshop.</p>
+        {/* A flaw to be found (QA-01): an image with no alt text. It is drawn from data, so it is no file of the assets. */}
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' rx='8' fill='%23ffffff'/%3E%3C/svg%3E" width="48" height="48" className="mt-4" />
       </section>
 
       <SignUpForm />
