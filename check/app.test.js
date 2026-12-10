@@ -3,7 +3,7 @@
 // framework of its own (build/test-environment.md: `sveltekit-scss` has no tests).
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -140,5 +140,16 @@ describe('files kept beside the app', () => {
 
   test('the element added after load is in the client script', () => {
     assert.match(read('src/hooks.client.js'), /Added by script after load/);
+  });
+
+  test('the heavy image for the performance flags exists, is over the image budget, and no page uses it', () => {
+    const image = 'static/images/workshop-heavy.jpg';
+    const bytes = statSync(root + image).size;
+    const budget = JSON.parse(read('budget.json'))[0].resourceSizes.find((r) => r.resourceType === 'image').budget;
+    assert.ok(bytes > budget * 1024, `${bytes} bytes is not over the ${budget} KB image budget`);
+    assert.ok(bytes > 2 * 1024 * 1024);
+    for (const file of ['src/lib/data/products.js', 'src/routes/+page.svelte', 'src/routes/about/+page.svelte', 'src/routes/pricing/+page.svelte', 'src/routes/products/[slug]/+page.svelte']) {
+      assert.ok(!read(file).includes('workshop-heavy'), `${file} uses the heavy image`);
+    }
   });
 });
