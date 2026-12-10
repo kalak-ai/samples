@@ -144,6 +144,11 @@
       flex-direction: column;
       gap: $space-1;
     }
+
+    // The button keeps the width of its text; a column would stretch it to the form's width.
+    button[type="submit"] {
+      align-self: flex-start;
+    }
   }
 
   h2 {
