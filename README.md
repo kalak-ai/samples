@@ -36,6 +36,7 @@ The app has no tests of its own (`build/test-environment.md` says `sveltekit-scs
 | The element added by script after load ("Added by script after load") | `src/hooks.client.js` |
 | `/about`, `/pricing`, `/products/<slug>` (an unknown slug gives 404), linked between each other | `src/routes/` |
 | `/animations`: a 1-second keyframe animation, a transition ("Move the box"), a message hidden by a 3-second timer, "Updated 5 minutes ago", a canvas drawn on each frame, a video, and "Worker ticks: n" from a timer in a worker | `src/routes/animations/+page.svelte`, `src/lib/clock-worker.js` |
+| A heavy image (2400 × 1500 px, about 3.5 MB, deliberately not compressible) that no page uses: a change that shows it as a card or detail image takes the Largest Contentful Paint past its budget and the image weight past the `image` budget (QA-02.03) | `static/images/workshop-heavy.jpg` |
 | The performance budget, in Lighthouse's budget format (Largest Contentful Paint 2500 ms among others) | `budget.json` |
 | Two breakpoints written with the SCSS mixin | the `<style lang="scss">` blocks of the `.svelte` files |
 
