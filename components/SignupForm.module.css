@@ -4,6 +4,11 @@
   gap: var(--space-3);
 }
 
+/* The button keeps the width of its text; a column would stretch it to the form's width. */
+.form button[type="submit"] {
+  align-self: flex-start;
+}
+
 .form h2 {
   margin: 0 0 var(--space-2);
 }
