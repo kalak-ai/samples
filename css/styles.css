@@ -245,6 +245,11 @@ main {
   margin: 0;
 }
 
+/* The button keeps the width of its text; the form is a grid, which would stretch it to the form's width. */
+.signup button[type="submit"] {
+  justify-self: start;
+}
+
 .swatches canvas {
   border: 1px solid var(--color-border);
 }
