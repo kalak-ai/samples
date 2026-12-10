@@ -145,6 +145,11 @@ onMounted(() => {
   gap: var(--space-3);
 }
 
+/* The button keeps the width of its text; a column would stretch it to the form's width. */
+.signup button[type="submit"] {
+  align-self: flex-start;
+}
+
 .signup h2,
 .visit h2,
 .swatches h2,
