@@ -52,6 +52,7 @@
   @use './styles/mixins' as *;
 
   .header {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -153,8 +154,13 @@
       display: inline;
     }
 
+    // Out of the flow (just under the header, at its end), so showing it moves nothing else in the header.
     .header__demo {
       display: inline-block;
+      position: absolute;
+      inset-block-start: calc(100% + #{$space-1});
+      inset-inline-end: $space-4;
+      z-index: 5;
     }
   }
 
