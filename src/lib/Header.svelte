@@ -3,6 +3,7 @@
 
   let menuOpen = $state(false);
   let search = $state('');
+  let demoAsked = $state(false);
 
   const links = [
     { href: '/', label: 'Home' },
@@ -38,6 +39,10 @@
       </ul>
     {/if}
   </div>
+
+  <button class="button header__demo" type="button" onclick={() => (demoAsked = true)}>
+    {demoAsked ? 'Demo requested' : 'Request a demo'}
+  </button>
 
   <a class="button header__contact" href="mailto:sales@example.com">Contact sales</a>
 </header>
@@ -138,13 +143,18 @@
     }
   }
 
-  .header__contact {
+  .header__contact,
+  .header__demo {
     display: none;
   }
 
   @include from(md) {
     .header__careers {
       display: inline;
+    }
+
+    .header__demo {
+      display: inline-block;
     }
   }
 

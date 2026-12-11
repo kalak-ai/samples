@@ -26,7 +26,7 @@ The app has no tests of its own (`build/test-environment.md` says `sveltekit-scs
 | The breakpoint mixin `from(md)` (768 px) and `from(lg)` (1024 px) | `src/lib/styles/_mixins.scss` |
 | Page styles, buttons and fields; the dark-mode value under `prefers-color-scheme: dark`; the keyframes `fade-up`, `pulse-dot`, `spin` and `reveal` | `src/lib/styles/global.scss` |
 | The shared layout: header, page, footer | `src/routes/+layout.svelte` |
-| The header: main navigation (Home, About, Animations, and Careers hidden below 768 px), the status dot with `pulse-dot` by "Store open", the search field, the menu that opens ("Menu"), "Contact sales" shown only from 1024 px | `src/lib/Header.svelte` |
+| The header: main navigation (Home, About, Animations, and Careers hidden below 768 px), the status dot with `pulse-dot` by "Store open", the search field, the menu that opens ("Menu"), the button "Request a demo" shown only from 768 px (RD-01.05: a click on it does nothing on a narrower size), "Contact sales" shown only from 1024 px | `src/lib/Header.svelte` |
 | The footer, a locked region through `CODEOWNERS`. Its links never wrap, so it overflows at 375 px on purpose (a flaw that is there before any change) | `src/lib/Footer.svelte`, `CODEOWNERS` |
 | The product card (title, image, padding `$space-4`, "More" opening the detail on the same page, "View details" link). Each card sits in its own container (`container: card`); under 400 px the card switches to its narrow layout and its title takes the fluid size `clamp(18px, 0.9rem + 1vw, 24px)`. Its price colour `#b45309` is the one fixed colour written outside the theme | `src/lib/Card.svelte` |
 | The four products and the detail text | `src/lib/data/products.js` |
