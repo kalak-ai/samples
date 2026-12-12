@@ -1,0 +1,12 @@
+# A check that always fails, for Blitz's test environment (CO-08.01, CO-08.05): each pull request into this branch gets one failed check,
+# so the product's "failed check" notice can be proven against the real GitHub once a run. It does nothing else and uses a few seconds.
+name: failing-check
+on:
+  pull_request:
+    branches: [app/react-vite-tailwind]
+jobs:
+  always-fails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo "This check fails on purpose, for Blitz's test environment." && exit 1
