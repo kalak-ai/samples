@@ -3,6 +3,7 @@
 
   let menuOpen = $state(false);
   let search = $state('');
+  let demoAsked = $state(false);
 
   const links = [
     { href: '/', label: 'Home' },
@@ -39,6 +40,10 @@
     {/if}
   </div>
 
+  <button class="button header__demo" type="button" onclick={() => (demoAsked = true)}>
+    {demoAsked ? 'Demo requested' : 'Request a demo'}
+  </button>
+
   <a class="button header__contact" href="mailto:sales@example.com">Contact sales</a>
 </header>
 
@@ -47,6 +52,7 @@
   @use './styles/mixins' as *;
 
   .header {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -138,13 +144,23 @@
     }
   }
 
-  .header__contact {
+  .header__contact,
+  .header__demo {
     display: none;
   }
 
   @include from(md) {
     .header__careers {
       display: inline;
+    }
+
+    // Out of the flow (just under the header, at its end), so showing it moves nothing else in the header.
+    .header__demo {
+      display: inline-block;
+      position: absolute;
+      inset-block-start: calc(100% + #{$space-1});
+      inset-inline-end: $space-4;
+      z-index: 5;
     }
   }
 

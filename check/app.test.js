@@ -81,6 +81,12 @@ describe('home page', () => {
     assert.match(html, />Contact sales</);
     assert.match(html, /<footer[^>]*>[\s\S]*© Sample Shop/);
   });
+
+  test('has a button that only wide sizes show (RD-01.05)', async () => {
+    const { html } = await page('/');
+    assert.match(html, /<button[^>]*header__demo[^>]*>\s*Request a demo\s*<\/button>/);
+    assert.match(read('src/lib/Header.svelte'), /@include from\(md\) \{[\s\S]*\.header__demo \{\s*display: inline-block;\s*position: absolute;/);
+  });
 });
 
 describe('other routes', () => {
