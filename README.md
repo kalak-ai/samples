@@ -1,51 +1,49 @@
-# Sample Shop (React, Vite, Tailwind)
+# Sample app: plain-html-css-no-theme
 
-One of the sample apps the Studio's checks run against (`build/test-environment.md`). It is written the way a small customer project would be: React 19, Vite, Tailwind 4 utility classes, React Router, npm. The content is the same as the other sample apps (`../shared-content.md`).
+The same shop as `../plain-html-css`, with **no theme values at all**: no CSS variables, no `:root` block, no theme file, no tokens file and no dark values. Every colour, space, font, radius and shadow is written out where it is used. It is the fixture for TH-01.05, "The project has no theme: create a starting one with AI" (`build/test-environment.md`, "Besides the five apps"): reading its theme must answer "no theme found".
 
-## Commands
+Everything else is the same as `../plain-html-css`, so a check can name the same element on both. That app is described below.
 
-    npm install
-    npm run dev          # http://localhost:4101
-    npm run build        # type check, then build to dist/
-    npm test             # unit tests (Vitest), then Playwright tests (starts the dev server itself)
-    npm run test:unit    # unit tests only
-    npm run test:e2e     # Playwright tests only
+A small shop ("Sample Shop") written as plain HTML and CSS, with a little plain JavaScript and **no build step**: every page is a file in this folder and is served exactly as written. It is the case with no build to add markers to. Page checks and flow checks run against it (`build/test-environment.md`, "The sample apps"), and it holds the same content as the other sample apps (`../shared-content.md`), so a check can name the same element on each.
 
-Playwright needs a Chromium: `npx playwright install chromium`, or point `PLAYWRIGHT_CHROMIUM_PATH` at one already installed.
+## Run it
+
+Node 22 or newer.
+
+    npm ci            # install: the date picker package, and Playwright for the tests
+    npm run build     # does nothing: there is no build step (it is there so every sample app runs the same way)
+    npm start         # serve the pages on http://localhost:4176 (PORT=... to change it)
+
+`server.mjs` is a small server made with Node's own modules. It serves the pages under clean addresses (`/about` is `about/index.html`) and adds one header to every answer: `Content-Security-Policy: script-src 'self'`.
+
+## Test it
+
+    npx playwright install chromium  # once, unless a Chromium is already there (see below)
+    npm test                         # what the files and the server hold (Node's test runner), then page tests (Playwright)
+
+The page tests start the server on port 4176 themselves. To use a Chromium that is already installed, give its path: `PLAYWRIGHT_CHROMIUM=/path/to/chromium npm test`.
 
 ## What is where
 
-| What the checks need | Where |
+| What | Where |
 |---|---|
-| Four product cards from one element and a list of data | `src/components/ProductCard.tsx` (passes `className` through), `src/data/products.ts`, used in `src/pages/Home.tsx` |
-| The project's own elements | `Button` (takes no `className`), `Navbar`, `Badge` (not used in the card), `Icon`, `Footer` in `src/components/` |
-| "More" opens the detail on the same page; "View details" goes to `/products/<slug>` | `ProductCard.tsx`, `src/pages/ProductDetail.tsx` |
-| The form, "Welcome back", "Total: **12** items", the search field | `src/components/SignUpForm.tsx`, `src/pages/Home.tsx` |
-| `/about`, linked from the main navigation | `src/pages/About.tsx`, `src/components/Navbar.tsx` |
-| A dialog from an installed package, with its close button | `src/components/ShippingDialog.tsx` (Headless UI) |
-| An element added by the page's script after load | `Home.tsx` ("Added by script after load") |
-| Theme values: Tailwind `@theme`, the spacing scale, two keyframe animations | `src/index.css`. The breakpoints are Tailwind's defaults. No container query and no `clamp()` anywhere |
-| A colour written outside the theme | `Badge.tsx` (`bg-[#f97316]`) |
-| A dark-mode value | `src/App.tsx` (`dark:bg-night`) |
-| Breakpoints `md` and `lg` | "Contact sales" shows from 1024 px (`lg`); "Careers" is hidden below 768 px (`md`) |
-| The toast (CSS transition) and the `pulse-dot` keyframe animation | `src/components/Toast.tsx`, "Store open" in `Home.tsx` |
-| A scroll-driven CSS animation | "Made by hand" in `Home.tsx`, `.reveal-on-scroll` in `index.css` |
-| The animation page: 1 s keyframe animation, transition, 3 s timer, "5 minutes ago", canvas drawn on each frame, video, a timer in a worker | `/animations`, `src/pages/Animations.tsx`, `src/workers/ticker.ts`, `public/media/clip.webm` |
-| Moved by script: a library animation (Motion), a carousel, a Lottie file | `Animations.tsx`, `src/components/Carousel.tsx`, `src/components/LottiePlayer.tsx`, `public/animations/bouncing-dot.json` |
-| A sign-in token in page storage | `src/session.ts` (`authToken`), written when the form is sent |
-| "Throw an error" (throws `Boom`) and "Reject a promise" | `Home.tsx` |
-| A call to another host | `src/pageViews.ts`, called from `Home.tsx` (`https://example.com/collect`) |
-| A standards file | `AGENTS.md` |
-| The footer as a locked region | `CODEOWNERS` |
-| Icons in one folder, used through `Icon`; two byte-identical icons; an unused image | `src/icons/` (`star.svg` and `star-filled.svg` are the same bytes), `public/images/old-hero.svg` is used nowhere |
-| Unit tests and Playwright tests; a recorded scenario of four steps | `tests/unit/`, `e2e/`, `e2e/scenario-sign-up.spec.ts` |
+| No theme. Every value is written where it is used: the buttons' background `#2563eb`, the spaces (4, 8, 12, 16, 24, 32px), the fonts, the radii, the card shadow. The card's price colour `#b45309` among them. Two breakpoints as plain media queries, 768px and 1024px (the card list has 1, 2 and 4 columns). One container query (`@container card (max-width: 399px)`, a narrow card puts its actions under each other) and one `clamp()` font size (the home heading, 28px at 375px to 48px from about 1067px) | `css/styles.css` |
+| The footer's styles; the footer is a locked region through `CODEOWNERS` | `css/footer.css`, `CODEOWNERS` |
+| "Welcome back"; "Total: <strong>12</strong> items"; the hero with its `fade` animation and a video; the search field; the four product cards written out by hand (title, image, padding, "More" opening the detail on the same page, "View details" link); the form "Create an account"; the date picker from the package `cally`; a canvas; "Throw an error" and "Reject a promise"; a link to `https://example.com`; the toast "Saved"; the one inline script | `index.html` |
+| The home page's script: "More", the form and its toast, the canvas, the two errors, and the element added after load ("Added by script after load") | `js/home.js` |
+| The header, on every page: main navigation (Home, About, Animations, and Careers hidden below 768px), the status dot with the `pulse-dot` animation, "Contact sales" shown only from 1024px | each page |
+| `/about` (with `#careers`), `/products/<slug>`, and the page for unknown addresses | `about/index.html`, `products/<slug>/index.html`, `404.html` |
+| `/animations`: a 1-second keyframe animation, a transition ("Move the box"), a message hidden by a 3-second timer, "Updated 5 minutes ago", a canvas drawn on each frame, a video, and "Worker ticks: n" from a timer in a worker | `animations/index.html`, `css/animations.css`, `js/animations.js`, `js/clock-worker.js` |
+| Images and the video | `images/`, `media/` |
 
-## Flaws kept on purpose
+## Where it differs from the other sample apps
 
-The Studio's checks must find these, so they stay. `e2e/pages.spec.ts` fails if one is fixed by mistake.
+These follow `build/test-environment.md`:
 
-- The "Free shipping" strip is 420 px wide, so the home page overflows at 375 px.
-- "Add to favourites" is a 24 by 24 px button.
-- "Prices include tax" is pale grey (`text-faint`, `#c8ccd2`) on white and fails contrast.
-- The share button in the navigation has no accessible name.
-- Card titles do not wrap (`whitespace-nowrap`), so a longer title overflows on a phone.
+- **No shared layout.** The header and the footer are written out in each page. `CODEOWNERS` locks files, not parts of a file, so the file it can lock for the footer is `css/footer.css`. The footer's markup in each page is the locked region a setting in the tool would name (Q-010: a lock comes from `CODEOWNERS` or from the project's settings).
+- **The cards are written out by hand**, not made by a loop: each card's source is its own lines in `index.html`.
+- **No theme at all**, and no dark values. This is the one difference from `../plain-html-css`, besides the port (4176, so both can run at once).
+- **One container query and one `clamp()` font size.**
+- **A link to `https://example.com`.**
+- **Served with `Content-Security-Policy: script-src 'self'`, with one inline script.** The browser refuses the inline script in `index.html` (it would set `data-inline-script="ran"` on `<html>`); the scripts loaded from the app's own files run.
+- **The element from an installed package** is the calendar of `cally`, a set of web elements. With no build, the browser loads the package's own file: the server answers `/vendor/cally.js` with `node_modules/cally/dist/cally.js`, untouched.
