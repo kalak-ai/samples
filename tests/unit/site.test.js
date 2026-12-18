@@ -147,7 +147,7 @@ describe('every page', () => {
 
 describe('the styles', () => {
   test('there is no theme: no CSS variables, no theme file, no tokens file, no dark values', () => {
-    const files = readdirSync(root, { recursive: true }).filter((f) => !f.startsWith('node_modules') && !f.startsWith('tests'));
+    const files = readdirSync(root, { recursive: true }).filter((f) => !f.startsWith('node_modules') && !f.startsWith('tests') && !f.startsWith('.git'));
     assert.ok(!files.some((f) => /theme|tokens?\.(json|css|js)$/i.test(f)), 'no theme or tokens file');
     const code = files.filter((f) => /\.(css|html|js|mjs)$/.test(f));
     assert.ok(code.some((f) => f.endsWith('.css')));
