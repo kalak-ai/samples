@@ -163,6 +163,13 @@ describe('the styles', () => {
     assert.match(css, /\.card \{[^}]*padding: var\(--space-4\);/);
   });
 
+  test('a second fixed colour is used three times outside the theme (TH-01.03), and the price colour once', () => {
+    const css = read('css/styles.css');
+    assert.equal(css.match(/#7c3aed/gi)?.length, 3);
+    assert.equal(css.match(/#b45309/gi)?.length, 1);
+    assert.doesNotMatch(read('css/theme.css'), /#7c3aed/i);
+  });
+
   test('two breakpoints as plain media queries, no container query, one clamp() font size', () => {
     const css = read('css/styles.css');
     assert.match(css, /@media \(min-width: 768px\)/);
