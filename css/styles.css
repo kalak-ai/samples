@@ -201,7 +201,7 @@ main {
   font-size: var(--font-size-lg);
 }
 
-/* The one fixed colour written outside the theme. */
+/* A fixed colour written outside the theme, used once (a second, used three times, is at the end of the file). */
 .card__price {
   margin: 0 0 var(--space-3);
   color: #b45309;
@@ -338,3 +338,9 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* A second fixed colour written outside the theme, used three times (TH-01.03: "a fixed colour used three times becomes a token").
+   The classes are not used by any page; the rules only hold the colour. */
+.note { border-color: #7c3aed; }
+.badge { border-color: #7c3aed; }
+.rule { border-color: #7c3aed; }
