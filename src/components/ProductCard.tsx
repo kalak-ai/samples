@@ -18,7 +18,7 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
         <h3 className="whitespace-nowrap text-lg font-semibold">{product.title}</h3>
         <p className="mt-1 text-sm">${product.price}</p>
         <div className="mt-4 flex items-center gap-4">
-          <Button variant="secondary" onClick={() => setOpen(!open)}>More</Button>
+          <Button variant="secondary" wide={product.slug === "linen-apron"} onClick={() => setOpen(!open)}>More</Button>
           <Link to={`/products/${product.slug}`} className="text-sm text-primary underline">View details</Link>
         </div>
         {open && <p className="mt-3 text-sm">{product.detail}</p>}
