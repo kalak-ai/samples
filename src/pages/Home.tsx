@@ -27,7 +27,7 @@ export function Home() {
   return (
     <div className="space-y-12">
       <section className="space-y-2">
-        <h1 className="text-3xl font-bold md:text-4xl">Welcome back</h1>
+        <h1 className="text-[27px] font-bold">Welcome back</h1>
         <p>Total: <strong>12</strong> items</p>
         <p className="text-xs text-faint">Prices include tax</p>
         <p className="flex items-center gap-2 text-sm">
